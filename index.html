@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Lab Studios – AI music co-producer</title>
+<meta name="description" content="Drop in a loop. Wave Lab Studios finds the key and tempo, then builds tops and bass that stay in tune and on the grid.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-dot"></span>Wave Lab Studios</div>
+  <div id="loopInfo" class="loop-info" hidden>
+    <span id="loopName" class="loop-name"></span>
+    <button id="newLoopBtn" class="btn ghost" type="button">Load new loop</button>
+  </div>
+  <button id="themeBtn" class="btn ghost" type="button" aria-label="Toggle light or dark mode">Light mode</button>
+</header>
+
+<!-- HERO: big drop-zone. Collapses away once a loop is loaded. -->
+<main id="hero" class="hero">
+  <h1>Drop your loop.<br>We build around it.</h1>
+  <p class="sub">Tops and bass that stay in your key and on your grid.</p>
+
+  <label id="dropzone" class="dropzone" tabindex="0">
+    <input id="fileInput" type="file" accept=".wav,.mp3,audio/wav,audio/x-wav,audio/mpeg" hidden>
+    <span class="dz-main">Drop a WAV or MP3 here</span>
+    <span class="dz-sub">or click to browse. Files stay in your browser.</span>
+  </label>
+  <p id="dzError" class="dz-error" role="alert" hidden></p>
+  <button id="demoBtn" class="btn accent" type="button">Try the demo loop</button>
+</main>
+
+<!-- STUDIO: stacked DAW timeline -->
+<section id="studio" class="studio" hidden>
+
+  <div class="transport">
+    <button id="playBtn" class="btn accent" type="button">Play</button>
+    <button id="stopBtn" class="btn" type="button">Stop</button>
+    <div class="readouts" aria-live="polite">
+      <div class="readout"><span class="r-label">Tempo</span><span id="rBpm" class="r-val">–</span></div>
+      <div class="readout"><span class="r-label">Key</span><span id="rKey" class="r-val">–</span></div>
+      <div class="readout"><span class="r-label">Chords</span><span id="rChords" class="r-val">–</span></div>
+    </div>
+    <span class="hint">Space play/stop · M mute · S solo · Esc stop</span>
+  </div>
+
+  <div class="workspace">
+    <div class="stack" id="stack">
+      <div class="strip"><div class="strip-head">Waveform</div><div id="waveform" class="strip-body"></div></div>
+      <div class="roll"><div class="strip-head">Piano roll</div><div id="pianoRoll" class="roll-body"><canvas id="rollCanvas"></canvas></div></div>
+      <div id="lanes" class="lanes"></div>
+      <div id="playhead" class="playhead" aria-hidden="true"></div>
+    </div>
+
+    <aside class="side">
+      <h2>Co-producer</h2>
+      <p class="side-note">Vibe pads, sliders and variations arrive in Step 3.</p>
+      <div id="vibePads" class="pads"></div>
+    </aside>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
