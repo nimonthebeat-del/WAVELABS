@@ -4,6 +4,7 @@ import { decodeFile, makeDemoLoop, audioBufferToWav, loadWaveform, destroyWavefo
 import { analyzeLoop } from "./js/analysis.js";
 import { initRoll, setRollData, drawRoll } from "./js/pianoroll.js";
 import { initOverrides, renderAnalysis, setStatus } from "./js/overrides.js";
+import { initCoproducer } from "./js/coproducer.js";
 
 const $ = (id) => document.getElementById(id);
 const MAX_MB = 50;
@@ -212,3 +213,4 @@ buildLanes();
 renderLanes();
 initOverrides();
 initRoll($("rollCanvas"));
+initCoproducer();
